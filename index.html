@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript Alert Demo</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background: #eef2ff;
+      color: #172554;
+    }
+
+    main {
+      width: min(92%, 34rem);
+      padding: 2rem;
+      border-radius: 1rem;
+      background: #ffffff;
+      box-shadow: 0 1rem 3rem rgba(30, 64, 175, 0.15);
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.75rem;
+    }
+
+    p {
+      margin: 0 0 1.5rem;
+      color: #475569;
+    }
+
+    .buttons {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    button {
+      padding: 0.9rem 1rem;
+      border: 0;
+      border-radius: 0.7rem;
+      background: #2563eb;
+      color: #ffffff;
+      font: inherit;
+      font-weight: 650;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>JavaScript Alert Demo</h1>
+    <p>Choose an action below.</p>
+
+    <div class="buttons">
+      <button id="basic-alert" type="button">1. Show a basic alert</button>
+      <button id="text-prompt" type="button">2. Show an alert with text input</button>
+      <button id="delayed-alert" type="button">3. Wait 5 seconds, then show an alert</button>
+      <button id="double-alert" type="button">4. Wait 5 seconds, then show two alerts</button>
+    </div>
+  </main>
+
+  <script>
+    document.querySelector("#basic-alert").addEventListener("click", () => {
+      alert("Hello! This is a basic JavaScript alert.");
+    });
+
+    document.querySelector("#text-prompt").addEventListener("click", () => {
+      const response = prompt("Please enter some text:");
+
+      if (response !== null) {
+        alert(`You entered: ${response}`);
+      }
+    });
+
+    document.querySelector("#delayed-alert").addEventListener("click", () => {
+      setTimeout(() => {
+        alert("Five seconds have passed!");
+      }, 5000);
+    });
+
+    document.querySelector("#double-alert").addEventListener("click", () => {
+      setTimeout(() => {
+        alert("This is the first alert.");
+        alert("This is the second alert.");
+      }, 5000);
+    });
+  </script>
+</body>
+</html>
